@@ -1,0 +1,22 @@
+<div class="screen-content">
+  <h1><%= @trip.title %></h1>
+  <p>Destination: <%= @trip.destination %></p>
+  <p>Departure: <%= @trip.start_date %></p>
+  <p>Return: <%= @trip.end_date %></p>
+  <p><%= @trip.description %></p>
+  <%= link_to "Back to My Trips", trips_path %>
+
+  <section aria-labelledby="trip-chats-heading">
+    <h2 id="trip-chats-heading">Trip Chat</h2>
+    <% if @trip.chats.any? %>
+      <% @trip.chats.each do |chat| %>
+        <article>
+          <p><%= chat.content %></p>
+          <small><%= chat.user.email %> · <%= time_tag chat.created_at %></small>
+        </article>
+      <% end %>
+    <% else %>
+      <p>No chats yet.</p>
+    <% end %>
+  </section>
+</div>

@@ -1,5 +1,6 @@
 class User < ApplicationRecord
-   has_many :trips
+  has_many :trips
+  has_many :chats, dependent: :destroy
   # Include default devise modules. Others available are:
   # :confirmable, :lockable, :timeoutable, :trackable and :omniauthable
   #

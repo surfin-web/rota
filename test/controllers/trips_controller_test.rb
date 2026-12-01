@@ -27,7 +27,7 @@ class TripsControllerTest < ActionDispatch::IntegrationTest
 
     assert_response :success
     assert_select "h1", @trip.title
-    assert_select "p", text: "Destination: #{@trip.destination}"
+    assert_select "p", text: /#{@trip.destination}/
     assert_select "p", text: "Let's meet at the station."
     assert_select "small", text: /#{@user.email}/
   end

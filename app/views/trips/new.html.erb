@@ -1,33 +1,37 @@
 <div class="trip-form">
-  <h2>PLAN YOUR NEXT TRIP</h2>
+  <h1>Nova viagem</h1>
+  <p class="trip-form-subtitle">Conte o básico e o assistente monta o roteiro.</p>
 
   <%= simple_form_for @trip do |f| %>
 
     <%= f.input :destination,
-                placeholder: "Where are you going?" %>
+                label: "Destino",
+                placeholder: "Para onde você vai?" %>
 
     <div class="trip-form-row">
-      <%= f.input :start_date, html5: true %>
-      <%= f.input :end_date, html5: true %>
+      <%= f.input :start_date, label: "Ida", html5: true %>
+      <%= f.input :end_date, label: "Volta", html5: true %>
     </div>
 
     <div class="trip-form-row">
       <%= f.input :travelers,
-                  placeholder: "Number of travelers" %>
+                  label: "Viajantes",
+                  placeholder: "Quantas pessoas?" %>
 
       <div class="trip-budget-row">
         <%= f.input :budget,
-                    label: "Total budget",
-                    placeholder: "Budget" %>
+                    label: "Orçamento total",
+                    placeholder: "Valor" %>
 
         <%= f.input :currency,
+                    label: "Moeda",
                     collection: %w[USD BRL EUR GBP CAD AUD JPY CHF MXN],
                     include_blank: false %>
       </div>
     </div>
 
     <div class="trip-form-actions">
-      <%= f.submit "PLAN MY TRIP", class: "plan-trip-button" %>
+      <%= f.submit "Planejar minha viagem", class: "dash-button" %>
     </div>
 
   <% end %>

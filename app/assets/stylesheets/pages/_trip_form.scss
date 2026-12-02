@@ -1,40 +1,44 @@
+/* # 1. FORM PAGE */
 .trip-form {
-  width: 100%;
   max-width: 580px;
-  margin: auto;
-  padding: 12px 16px;
-  color: $pokedex-screen-text;
+  margin: 0 auto;
+  padding-top: 24px;
+  color: #000;
 
-  h2 {
-    font-family: $headers-font;
-    font-size: 20px;
-    text-align: center;
-    line-height: 1.6;
-    margin-bottom: 16px;
+  h1 {
+    margin-bottom: 8px;
+    font-family: $app-font;
+    font-size: 32px;
+    font-weight: 600;
   }
 
   .form-label {
-    font-weight: 600;
     margin-bottom: 6px;
+    font-size: 14px;
+    font-weight: 500;
   }
 
   .form-control,
-  .form-select,
-  input[type="date"] {
-    background-color: #D8E8D5;
-    border: 2px solid $pokedex-screen-text;
-    border-radius: 6px;
-    color: $pokedex-screen-text;
+  .form-select {
     padding: 10px 12px;
+    border: 1px solid #dcdcdc;
+    border-radius: 10px;
+    font-size: 14px;
 
     &:focus {
-      background-color: #E4EFE1;
-      border-color: $pokedex-screen-text;
+      border-color: #000;
       box-shadow: none;
     }
   }
 }
 
+.trip-form-subtitle {
+  margin-bottom: 28px;
+  font-size: 14px;
+  color: #737373;
+}
+
+/* # 2. ROWS */
 .trip-form-row {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -45,28 +49,20 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) 90px;
   gap: 8px;
-
-  .form-select {
-    padding: 10px 8px;
-  }
 }
 
+/* # 3. ACTIONS */
 .trip-form-actions {
-  display: flex;
-  justify-content: center;
   margin-top: 16px;
 
-  .plan-trip-button {
+  .dash-button {
     width: 100%;
   }
 }
 
+/* # 4. MOBILE */
 @media (max-width: 768px) {
   .trip-form-row {
     grid-template-columns: 1fr;
-  }
-
-  .trip-form h2 {
-    font-size: 16px;
   }
 }

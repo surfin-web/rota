@@ -1,0 +1,50 @@
+<aside class="sidebar">
+  <%= link_to root_path, class: "sidebar-brand" do %>
+    <i class="fa-solid fa-mountain"></i>
+    <span>rota.</span>
+  <% end %>
+
+  <nav class="sidebar-nav">
+    <%= link_to root_path, class: "sidebar-link #{'active' if current_page?(root_path)}" do %>
+      <i class="fa-solid fa-house"></i>
+      <span>Início</span>
+    <% end %>
+
+    <%= link_to "#", class: "sidebar-link" do %>
+      <i class="fa-regular fa-comment"></i>
+      <span>Chats</span>
+    <% end %>
+
+    <%= link_to trips_path, class: "sidebar-link #{'active' if current_page?(trips_path)}" do %>
+      <i class="fa-solid fa-suitcase"></i>
+      <span>Viagens</span>
+    <% end %>
+
+    <%= link_to "#", class: "sidebar-link" do %>
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <span>Explorar</span>
+    <% end %>
+
+    <%= link_to "#", class: "sidebar-link" do %>
+      <i class="fa-regular fa-heart"></i>
+      <span>Guardados</span>
+    <% end %>
+
+    <%= link_to "#", class: "sidebar-link" do %>
+      <i class="fa-regular fa-bell"></i>
+      <span>Novidades</span>
+    <% end %>
+
+    <%= link_to "#", class: "sidebar-link" do %>
+      <i class="fa-regular fa-compass"></i>
+      <span>Inspiração</span>
+    <% end %>
+  </nav>
+
+  <%= link_to "Nova viagem", new_trip_path, class: "sidebar-new" %>
+
+  <div class="sidebar-user">
+    <span class="sidebar-email"><%= current_user.email %></span>
+    <%= link_to "Sair", destroy_user_session_path, data: { turbo_method: :delete }, class: "sidebar-logout" %>
+  </div>
+</aside>

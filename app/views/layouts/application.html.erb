@@ -27,8 +27,16 @@
 <body>
   <%= render "shared/flashes" %>
 
-  <%= render "shared/pokedex" do %>
-    <%= yield %>
+  <% if user_signed_in? %>
+    <div class="app-shell">
+      <%= render "shared/sidebar" %>
+      <main class="app-main">
+        <%= yield %>
+      </main>
+    </div>
+  <% else %>
+    <%= render "shared/pokedex" do %>
+      <%= yield %>
+    <% end %>
   <% end %>
 </body>
-</html>

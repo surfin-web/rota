@@ -1,34 +1,42 @@
-<div class="trips-page">
-
+<div class="trips">
   <div class="trips-header">
-    <h2>MY TRIPS</h2>
+    <h1 class="trips-title">Suas viagens</h1>
 
-    <%= link_to "+ NEW TRIP", new_trip_path,
-                class: "new-trip-button" %>
-  </div>
-
-  <div class="trips-list">
-    <% @trips.each do |trip| %>
-
-      <%= link_to trip_path(trip), class: "trip-card" do %>
-
-        <i class="fa-solid fa-location-dot trip-icon"></i>
-
-        <div class="trip-info">
-          <h3><%= trip.destination %></h3>
-
-          <p>
-            <%= trip.start_date.strftime("%b %d, %Y") %>
-            —
-            <%= trip.end_date.strftime("%b %d, %Y") %>
-          </p>
-        </div>
-
-        <i class="fa-solid fa-chevron-right"></i>
-
-      <% end %>
-
+    <%= link_to new_trip_path, class: "dash-button" do %>
+      <i class="fa-solid fa-plus"></i> Nova viagem
     <% end %>
   </div>
 
+  <div class="trips-tabs">
+    <%= link_to "Passeios", trips_path, class: "trips-tab active" %>
+    <%= link_to "Reservas", "#", class: "trips-tab" %>
+  </div>
+
+  <% if @trips.empty? %>
+    <div class="trips-empty">
+      <i class="fa-solid fa-suitcase-rolling"></i>
+      <h2>Nenhuma viagem por aqui ainda.</h2>
+      <p>Crie a primeira e volte aos seus planos quando quiser.</p>
+      <%= link_to "Criar uma viagem", new_trip_path, class: "dash-button" %>
+    </div>
+  <% else %>
+    <div class="trips-grid">
+      <% @trips.each do |trip| %>
+        <%= link_to trip_path(trip), class: "trip-card" do %>
+          <div class="trip-card-cover">
+            <i class="fa-solid fa-location-dot"></i>
+          </div>
+
+          <div class="trip-card-body">
+            <h3><%= trip.destination %></h3>
+            <p>
+              <%= trip.start_date.strftime("%d/%m/%Y") %>
+              a
+              <%= trip.end_date.strftime("%d/%m/%Y") %>
+            </p>
+          </div>
+        <% end %>
+      <% end %>
+    </div>
+  <% end %>
 </div>

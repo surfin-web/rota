@@ -1,79 +1,120 @@
-.trips-page {
-  width: 100%;
-  color: $pokedex-screen-text;
+/* # 1. PAGE */
+.trips {
+  max-width: 1268px;
+  margin: 0 auto;
+  padding-top: 24px;
+
+  h1,
+  h2,
+  h3 {
+    font-family: $app-font;
+  }
 }
 
 .trips-header {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  gap: 16px;
+  justify-content: space-between;
   margin-bottom: 24px;
-
-  h2 {
-    font-family: $headers-font;
-    font-size: 20px;
-    margin: 0;
-  }
 }
 
-.new-trip-button {
-  background-color: $pokedex-screen-text;
-  color: $pokedex-cream;
-  font-family: $headers-font;
-  font-size: 10px;
-  padding: 12px 16px;
-  border-radius: 6px;
+.trips-title {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 600;
+  color: #000;
+}
+
+/* # 2. TABS */
+.trips-tabs {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.trips-tab {
+  padding: 0 6px 8px;
+  border-bottom: 2px solid transparent;
+  font-size: 16px;
+  font-weight: 600;
+  color: #8a8a8a;
   text-decoration: none;
 
-  &:hover {
-    color: $pokedex-cream;
-    background-color: darken($pokedex-screen-text, 8%);
+  &:hover,
+  &.active {
+    color: #000;
+  }
+
+  &.active {
+    border-bottom-color: #000;
   }
 }
 
-.trips-list {
+/* # 3. EMPTY STATE */
+.trips-empty {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-}
-
-.trip-card {
-  display: flex;
   align-items: center;
-  gap: 16px;
-  padding: 18px;
-  background-color: #D8E8D5;
-  border: 2px solid $pokedex-screen-text;
-  border-radius: 8px;
-  color: $pokedex-screen-text;
-  text-decoration: none;
-  transition: 0.2s ease;
+  margin-top: 160px;
+  text-align: center;
 
-  &:hover {
-    background-color: #E4EFE1;
-    color: $pokedex-screen-text;
-    transform: translateY(-2px);
-    box-shadow: 0 4px 0 $pokedex-screen-text;
+  i {
+    margin-bottom: 32px;
+    font-size: 56px;
+    color: #8a8a8a;
   }
-}
 
-.trip-icon {
-  font-size: 24px;
-}
-
-.trip-info {
-  flex: 1;
-
-  h3 {
-    font-family: $body-font;
-    font-size: 20px;
-    font-weight: 700;
-    margin-bottom: 4px;
+  h2 {
+    margin-bottom: 12px;
+    font-size: 16px;
+    font-weight: 600;
   }
 
   p {
+    margin-bottom: 20px;
     font-size: 14px;
-    margin: 0;
   }
+}
+
+/* # 4. TRIP CARDS */
+.trips-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.trip-card {
+  color: #000;
+  text-decoration: none;
+
+  &:hover {
+    color: #000;
+
+    .trip-card-cover {
+      filter: brightness(1.1);
+    }
+  }
+
+  h3 {
+    margin: 12px 0 4px;
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  p {
+    margin: 0;
+    font-size: 13px;
+    color: #737373;
+  }
+}
+
+.trip-card-cover {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 180px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #0f7fbf, #0a3350);
+  color: #fff;
+  font-size: 36px;
 }

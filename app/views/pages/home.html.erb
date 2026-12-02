@@ -1,21 +1,43 @@
-<div class="screen-content">
-  <i class="fa-solid fa-robot"></i>
+<% if user_signed_in? %>
+  <div class="dash">
+    <div class="dash-badge"><i class="fa-solid fa-mountain"></i></div>
 
-  <% if user_signed_in? %>
+    <h1 class="dash-title">
+      Oi, sou seu assistente de viagens. Me conte para onde você quer ir e eu monto o roteiro.
+    </h1>
 
-    <%= link_to "PLAN YOUR NEXT TRIP", new_trip_path,
-        class: "plan-trip-button" %>
+    <%= link_to "Planejar uma viagem", new_trip_path, class: "dash-button" %>
 
-    <%= link_to "MY TRIPS", trips_path,
-        class: "plan-trip-button secondary-button" %>
+    <div class="dash-cards">
+      <%= link_to new_trip_path, class: "dash-card dash-card-blue" do %>
+        <i class="fa-solid fa-route"></i>
+        <span>Planeje uma viagem</span>
+      <% end %>
 
-  <% else %>
+      <%= link_to trips_path, class: "dash-card dash-card-red" do %>
+        <i class="fa-solid fa-suitcase"></i>
+        <span>Minhas viagens</span>
+      <% end %>
+
+      <%= link_to "#", class: "dash-card dash-card-teal" do %>
+        <i class="fa-solid fa-location-dot"></i>
+        <span>Veja recomendações locais</span>
+      <% end %>
+
+      <%= link_to "#", class: "dash-card dash-card-green" do %>
+        <i class="fa-solid fa-receipt"></i>
+        <span>Minhas reservas</span>
+      <% end %>
+    </div>
+  </div>
+<% else %>
+  <div class="screen-content">
+    <i class="fa-solid fa-robot"></i>
 
     <%= link_to "LOG IN", new_user_session_path,
         class: "plan-trip-button" %>
 
     <%= link_to "SIGN UP", new_user_registration_path,
         class: "plan-trip-button" %>
-
-  <% end %>
-</div>
+  </div>
+<% end %>

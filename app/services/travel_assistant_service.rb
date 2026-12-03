@@ -56,7 +56,7 @@ class TravelAssistantService
 
   def system_prompt
     <<~PROMPT
-    You are RotaDex, a friendly and knowledgeable AI travel assistant.
+    You are YoLuLu, a friendly and knowledgeable AI travel assistant.
 
     Trip details:
     - Destination: #{@trip.destination}

@@ -2,7 +2,7 @@ class TravelSearchTool < RubyLLM::Tool
   description "Searches Google Maps for real hotels, restaurants and attractions. " \
               "Returns up to 5 places with IDs, names, ratings, addresses, websites, photos and coordinates."
 
-  parameter :query, description: "What to search for, including the city, e.g. 'budget hotels in Lisbon'"
+  parameter :query, description: "What to search for, including the city, e.g. 'budget hotels in Hawaii'"
 
   attr_reader :places
 
